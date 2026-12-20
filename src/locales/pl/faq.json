@@ -4,47 +4,47 @@
   "items": [
     {
       "q": "Jak długo trwa stworzenie strony?",
-      "a": "Od 7 do 21 dni roboczych, w zależności od złożoności projektu."
+      "a": "Zazwyczaj od 7 do 21 dni roboczych, w zależności od zakresu i złożoności projektu. Harmonogram ustalamy przed rozpoczęciem prac."
     },
     {
-      "q": "Czy oferujesz hosting?",
-      "a": "Tak, pomagam w konfiguracji hostingu i domeny."
+      "q": "Czy oferujecie hosting?",
+      "a": "Tak. Pomagamy w wyborze hostingu, konfiguracji domeny i wdrożeniu strony."
     },
     {
       "q": "Ile kosztuje strona internetowa?",
-      "a": "Na naszej stronie znajduje się cennik. Prezentowane ceny mają charakter orientacyjny. Ostateczna wycena zależy od zakresu i specyfiki projektu. Skontaktuj się, aby otrzymać bezpłatną, spersonalizowaną ofertę."
+      "a": "Każdy projekt wyceniamy indywidualnie, na podstawie jego zakresu i wymagań. Skontaktuj się z nami, a przygotujemy bezpłatną, niezobowiązującą ofertę."
     },
     {
-      "q": "Czy podpisujesz umowę?",
-      "a": "Tak, każdy projekt objęty jest umową, która chroni obie strony."
+      "q": "Czy podpisujecie umowę?",
+      "a": "Tak. Każdy projekt jest objęty umową, która chroni obie strony."
     },
     {
       "q": "Jak wygląda płatność?",
-      "a": "50% zaliczki przed rozpoczęciem prac, 50% po odbiorze. Możliwa płatność ratalna przy większych projektach."
+      "a": "50% zaliczki przed rozpoczęciem prac, 50% po odbiorze. Przy większych projektach możliwa jest płatność ratalna."
     },
     {
       "q": "Czy będę mógł samodzielnie edytować stronę?",
-      "a": "Tak, jeżeli kupiłeś integrację CMS. Buduję strony na CMS, dzięki czemu możesz łatwo aktualizować treści bez wiedzy technicznej."
+      "a": "Tak, jeśli projekt obejmuje integrację z systemem CMS. Dzięki niemu zaktualizujesz teksty i zdjęcia bez wiedzy technicznej."
     },
     {
       "q": "Czy strona będzie zoptymalizowana pod Google (SEO)?",
-      "a": "Tak — każda strona zawiera podstawy SEO: tytuły, meta opisy, strukturę nagłówków i szybkie ładowanie."
+      "a": "Tak. Każda strona zawiera podstawy SEO: tytuły, meta opisy, przejrzystą strukturę nagłówków i szybkie ładowanie."
     },
     {
       "q": "Czy strona będzie działać na urządzeniach mobilnych?",
-      "a": "Oczywiście. Wszystkie strony tworzę w technologii Responsive Web Design dla telefonów, tabletów i komputerów."
+      "a": "Tak. Każda strona jest w pełni responsywna i testowana na telefonach, tabletach i komputerach."
     },
     {
       "q": "Co muszę przygotować przed rozpoczęciem projektu?",
-      "a": "Najlepiej: logo, teksty na podstrony, zdjęcia oraz przykłady stron, które Ci się podobają."
+      "a": "Najlepiej: logo, teksty na podstrony, zdjęcia oraz kilka przykładów stron, które Ci się podobają. Jeśli czegoś brakuje, pomożemy to uzupełnić."
     },
     {
-      "q": "Czy oferujesz wsparcie po wdrożeniu?",
-      "a": "Tak, jeżeli kupiłeś płatny pakiet utrzymania strony."
+      "q": "Czy oferujecie wsparcie po wdrożeniu?",
+      "a": "Tak, w ramach płatnego pakietu utrzymania strony."
     },
     {
       "q": "Co jeśli nie będę zadowolony z efektu?",
-      "a": "Przed wdrożeniem przechodzimy przez etap akceptacji z możliwością zgłaszania poprawek. Pracuję do momentu, aż będziesz zadowolony."
+      "a": "Przed wdrożeniem przechodzimy przez etap akceptacji, na którym możesz zgłaszać poprawki. Dopracowujemy projekt, aż będziesz zadowolony."
     }
   ]
 }

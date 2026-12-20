@@ -4,47 +4,47 @@
   "items": [
     {
       "q": "How long does it take to build a website?",
-      "a": "Between 7 and 21 working days, depending on the complexity of the project."
+      "a": "Typically 7 to 21 working days, depending on the scope and complexity of the project. We agree on a timeline before work begins."
     },
     {
       "q": "Do you offer hosting?",
-      "a": "Yes, I help with hosting and domain configuration."
+      "a": "Yes. We help you choose hosting, configure your domain and handle the deployment."
     },
     {
       "q": "How much does a website cost?",
-      "a": "Prices start from £500 for a simple brochure site. Contact me for a free quote."
+      "a": "Every project is priced individually, based on its scope and requirements. Get in touch and we'll prepare a free, no-obligation quote."
     },
     {
       "q": "Do you sign a contract?",
-      "a": "Yes, every project is covered by a contract that protects both parties."
+      "a": "Yes. Every project is covered by a contract that protects both parties."
     },
     {
       "q": "How does payment work?",
-      "a": "50% deposit before work begins, 50% upon delivery. Instalments available for larger projects."
+      "a": "50% deposit before work begins, 50% upon delivery. Instalments are available for larger projects."
     },
     {
       "q": "Can I edit the website myself?",
-      "a": "Yes! I build on CMS platforms like WordPress so you can easily update content without technical knowledge."
+      "a": "Yes. We can integrate a content management system (CMS), so you can update texts and images without any technical knowledge."
     },
     {
       "q": "Will the site be SEO optimised?",
-      "a": "Yes — every site includes on-page SEO basics: titles, meta descriptions, heading structure, and fast loading."
+      "a": "Yes. Every site includes on-page SEO fundamentals: page titles, meta descriptions, a clear heading structure and fast loading times."
     },
     {
       "q": "Will the site work on mobile?",
-      "a": "Absolutely. All sites are built with Responsive Web Design for phones, tablets, and desktops."
+      "a": "Yes. Every site is fully responsive and tested on phones, tablets and desktops."
     },
     {
       "q": "What do I need to prepare before we start?",
-      "a": "Ideally: a logo, page texts, photos, and examples of sites you like."
+      "a": "Ideally: your logo, page content, photos and a few examples of websites you like. If something is missing, we'll help you fill the gaps."
     },
     {
       "q": "Do you offer support after launch?",
-      "a": "Yes — revisions are free for 30 days. Paid maintenance packages are also available."
+      "a": "Yes. Revisions are free for 30 days after launch, and paid maintenance packages are available for ongoing support."
     },
     {
       "q": "What if I'm not happy with the result?",
-      "a": "We go through an approval stage before launch where you can request revisions. I work until you're satisfied."
+      "a": "Before launch, you review and approve the work and can request revisions. We keep refining it until you're satisfied."
     }
   ]
 }
