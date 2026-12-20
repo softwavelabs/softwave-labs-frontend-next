@@ -44,7 +44,8 @@ export default function Header({ theme }: HeaderProps) {
     const links = [
         { href: "/", label: getLabel('home', 'Home') },
         { href: "/about", label: getLabel('about', 'About') },
-        { href: "/pricing", label: getLabel('pricing', 'Pricing') },
+        // Pricing tymczasowo wyłączony (zob. src/app/(site)/pricing/layout.tsx)
+        // { href: "/pricing", label: getLabel('pricing', 'Pricing') },
         { href: "/contact", label: getLabel('contact', 'Contact') },
     ];
 
