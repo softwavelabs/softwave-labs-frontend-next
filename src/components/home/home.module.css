@@ -129,7 +129,7 @@
   text-decoration-thickness: 2px;
 }
 
-/* Sits on the peak of the resting wave; see rest() in LiquidHero. */
+/* rest() in LiquidHero sets top to the peak of the resting wave. */
 .handle {
   position: absolute;
   left: 0;
@@ -271,18 +271,20 @@
   .heroBody {
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
-    gap: 2.5rem;
+    gap: 2rem;
     /* Header drops its nav onto a second line on phones. */
-    padding: 6rem 0.5rem 2rem;
+    padding: 5rem 0.5rem 2.5rem;
   }
 
+  /* Spiral first on phones: the wave sits beside it, inside the first screen. */
   .spiral {
-    width: 62%;
-    max-width: 15rem;
+    order: -1;
+    justify-self: center;
+    width: 11rem;
+    max-width: none;
   }
 
   .handle {
-    top: 80%;
     width: 36px;
   }
 
