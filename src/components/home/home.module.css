@@ -1,0 +1,302 @@
+.page {
+  --gutter: clamp(1.5rem, 6vw, 6rem);
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "NeueMontreal Regular", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.page h1,
+.page h2,
+.page h3 {
+  font-family: "NeueMontreal Bold", sans-serif;
+  font-weight: normal;
+  text-wrap: balance;
+}
+
+.page a:focus-visible,
+.page button:focus-visible,
+.page summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* Hero */
+
+.hero {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Both layers share one grid cell, so they are always the same size. */
+.layer {
+  grid-area: 1 / 1;
+  display: grid;
+  min-width: 0;
+}
+
+.overlay {
+  pointer-events: none;
+}
+
+.heroInner {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1rem;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.heroBody {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  width: 100%;
+  max-width: 90rem;
+  margin: 0 auto;
+  padding: 2rem calc(var(--gutter) - 1rem) 4rem;
+}
+
+.heroBody h1 {
+  font-size: clamp(2.4rem, 5.2vw, 5rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.heroBody p {
+  max-width: 34rem;
+  margin-top: 1.75rem;
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+}
+
+.spiral {
+  display: block;
+  width: 100%;
+  max-width: 26rem;
+  aspect-ratio: 1;
+  justify-self: end;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin-top: 2.25rem;
+}
+
+.primary {
+  padding: 0.95rem 1.6rem;
+  border: 1px solid var(--fg);
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.primary:hover {
+  background: transparent;
+  color: var(--fg);
+}
+
+.secondary {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 1px;
+}
+
+.secondary:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Sits on the peak of the resting wave; see rest() in LiquidHero. */
+.handle {
+  position: absolute;
+  left: 0;
+  top: 58%;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 64px;
+  transform: translateY(-50%);
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.handle[data-hidden] {
+  opacity: 0;
+}
+
+/* Sections */
+
+.section {
+  max-width: 90rem;
+  margin: 0 auto;
+  padding: clamp(4.5rem, 9vw, 8rem) var(--gutter);
+}
+
+.section h2 {
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.section h3 {
+  font-size: clamp(1.35rem, 1.9vw, 1.75rem);
+  line-height: 1.2;
+}
+
+.services {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  border-bottom: 1px solid currentColor;
+}
+
+.services li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto;
+  align-items: baseline;
+  gap: 0.5rem 3rem;
+  padding: 1.75rem 0;
+  border-top: 1px solid currentColor;
+}
+
+.services a {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.band {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.5rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.steps span {
+  display: block;
+  margin-bottom: 1rem;
+  font-family: "DotGothic16 Regular", monospace;
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.steps p {
+  margin-top: 0.75rem;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 3rem clamp(3rem, 8vw, 8rem);
+}
+
+.split h2 {
+  margin-bottom: 1.5rem;
+}
+
+.faq {
+  border-bottom: 1px solid currentColor;
+}
+
+.faq details {
+  border-top: 1px solid currentColor;
+}
+
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.25rem 0;
+  font-size: 1.2rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+";
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.faq details[open] summary::after {
+  content: "\2212";
+}
+
+.faq details p {
+  max-width: 38rem;
+  padding: 0 2rem 1.5rem 0;
+}
+
+.contact {
+  padding-top: 0;
+  scroll-margin-top: 3rem;
+}
+
+@media (max-width: 767px) {
+  .heroBody {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 2.5rem;
+    /* Header drops its nav onto a second line on phones. */
+    padding: 6rem 0.5rem 2rem;
+  }
+
+  .spiral {
+    width: 62%;
+    max-width: 15rem;
+  }
+
+  .handle {
+    top: 80%;
+    width: 36px;
+  }
+
+  .services li,
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .steps li {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+  }
+
+  .steps span {
+    grid-row: span 2;
+    margin: 0;
+    font-size: 2.25rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1099px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page,
+  .band {
+    transition: background-color 0.35s, color 0.35s;
+  }
+}

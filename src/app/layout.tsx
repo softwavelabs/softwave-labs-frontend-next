@@ -35,7 +35,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     const locale = cookieStore.get('NEXT_LOCALE')?.value || 'en';
 
     return (
-        <html>
+        <html lang={locale}>
         <body>
         <LocaleProvider initialLocale={locale}>
             <ClientLayout>

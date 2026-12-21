@@ -1,39 +1,39 @@
-[
-  {
-    "id": "interactive",
-    "title": "Interactive Websites",
-    "subtitle": "Engaging visuals and interactive experiences.",
-    "caption": "Create captivating interactive graphics and animations that capture attention."
+{
+  "meta": {
+    "title": "Softwave Labs | Websites, online shops and apps for businesses",
+    "description": "We design and build websites, online shops and web apps for businesses. Quote and timeline before we start, all covered by a contract."
   },
-
-  {
-    "id": "ecommerce",
-    "title": "E-commerce",
-    "subtitle": "Grow your business with a powerful online store.",
-    "caption": "Launch and optimize online stores that attract customers, increase sales, and streamline operations."
+  "hero": {
+    "title": "We design and build websites, shops and apps for businesses.",
+    "lead": "You know the price and timeline before we start, and the terms are in a contract. A website typically takes 7 to 21 working days.",
+    "primary": "Get a free quote",
+    "secondary": "See services",
+    "swipe": "Change the site colours"
   },
-  {
-    "id": "ai",
-    "title": "AI & Automation",
-    "subtitle": "Smarter tools to analyze data and automate processes.",
-    "caption": "Implement intelligent systems that help your business make data-driven decisions, automate repetitive tasks, and predict trends."
+  "services": {
+    "title": "What we can help with",
+    "ask": "Ask about this",
+    "items": [
+      { "title": "Websites", "text": "Company and landing pages, with animation and interactive graphics where they help. Mobile-ready, with SEO fundamentals included." },
+      { "title": "Online shops", "text": "Your shop from design to launch: catalogue, cart, payments and a panel for managing orders." },
+      { "title": "Web applications", "text": "Dashboards, booking systems and internal tools for when a spreadsheet is no longer enough." },
+      { "title": "AI and automation", "text": "Automating repetitive tasks, analysing data and connecting the tools you already use." },
+      { "title": "UX/UI design", "text": "Wireframes and finished interface designs you can click through before any code is written." },
+      { "title": "Technical consulting", "text": "Help with choosing technology, system architecture, databases and reviewing existing code." }
+    ]
   },
-  {
-    "id": "design",
-    "title": "UX/UI Design",
-    "subtitle": "Intuitive interfaces that elevate user experience.",
-    "caption": "Design clear, engaging, and user-friendly interfaces that strengthen your brand, increase customer satisfaction."
+  "process": {
+    "title": "How we work together",
+    "steps": [
+      { "title": "Conversation", "text": "You tell us what you need. A logo, some copy and examples of sites you like are a good start." },
+      { "title": "Quote and contract", "text": "You get a free, no-obligation quote with scope and timeline. Then a contract and a 50% deposit." },
+      { "title": "Design and build", "text": "We design, code and test on phones, tablets and desktops." },
+      { "title": "Review and launch", "text": "You request changes and approve the work. We help with domain and hosting, and you pay the rest on delivery." }
+    ]
   },
-  {
-    "id": "consulting",
-    "title": "Technical Consulting",
-    "subtitle": "Expert guidance for scalable and reliable systems.",
-    "caption": "Consultation on system architecture, database design, technology stack selection, and code optimization."
-  },
-  {
-    "id": "web",
-    "title": "Web applications",
-    "subtitle": "Custom web solutions tailored to your vision.",
-    "caption": "Professional web applications and fully custom websites, including intelligent features powered by machine learning."
+  "faq": { "title": "Common questions", "all": "All questions" },
+  "contact": {
+    "title": "Tell us about your project",
+    "text": "A few sentences will do: what you want to build, who it is for and when you need it. We'll reply with questions or a quote."
   }
-]
+}

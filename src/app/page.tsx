@@ -1,94 +1,32 @@
-"use client";
+import type { Metadata } from "next";
+import { cookies } from "next/headers";
+import HomePage from "@/components/home/HomePage";
+import enHome from "@/locales/en/home.json";
+import plHome from "@/locales/pl/home.json";
+import enFaq from "@/locales/en/faq.json";
+import plFaq from "@/locales/pl/faq.json";
+import enContact from "@/locales/en/contact.json";
+import plContact from "@/locales/pl/contact.json";
 
-import dynamic from "next/dynamic";
-import { LiquidSwipeLayout } from "@/components/ui/LiquidSwipeLayout";
-import { Colors } from "@/components/theme/Colors";
-import { useEffect, useState } from "react";
-import { useLocale } from "@/app/contexts/LocaleContext";
-import {DeviceColors} from "@/app/types/colors";
+const TEXT = {
+    en: { home: enHome, faq: enFaq, contact: enContact },
+    pl: { home: plHome, faq: plFaq, contact: plContact },
+};
 
-const LiquidSwipe = dynamic(() => import("@/components/ui/LiquidSwipe"), { ssr: false });
+// Cost, timeline, CMS, what to prepare, not happy with the result.
+const FAQ_ON_HOME = [2, 0, 5, 8, 10];
 
-
-interface Page {
-    id: number;
-    documentId: string;
-    title: string;
-    subtitle: string;
-    description: string;
-    order: number;
-    [key: string]: unknown; // Allow additional properties from Strapi
+async function getText() {
+    const locale = (await cookies()).get("NEXT_LOCALE")?.value;
+    return locale === "pl" ? TEXT.pl : TEXT.en;
 }
 
-interface StrapiPageResponse {
-    id: number;
-    documentId: string;
-    title?: string;
-    subtitle?: string;
-    description?: string;
-    order?: number;
-    [key: string]: unknown;
+export async function generateMetadata(): Promise<Metadata> {
+    const { title, description } = (await getText()).home.meta;
+    return { title, description };
 }
 
-export default function Home() {
-    const { locale } = useLocale();
-    const [pages, setPages] = useState<Page[]>([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
-
-    useEffect(() => {
-        const fetchPages = async () => {
-            try {
-                setLoading(true);
-                const res = await fetch(`/api/strapi/pages?locale=${locale}`);
-                if (!res.ok) throw new Error("Failed to fetch pages from server");
-                const data: StrapiPageResponse[] = await res.json();
-
-                if (!data || data.length === 0) {
-                    setPages([]);
-                    setLoading(false);
-                    return;
-                }
-
-                const mappedPages: Page[] = data
-                    .map((item: StrapiPageResponse) => ({
-                        ...item,
-                        id: item.id,
-                        documentId: item.documentId,
-                        title: item.title || "",
-                        subtitle: item.subtitle || "",
-                        description: item.description || "",
-                        order: item.order || 999,
-                    }))
-                    .sort((a, b) => a.order - b.order);
-
-                setPages(mappedPages);
-            } catch (err: unknown) {
-                console.error(err);
-                const errorMessage = err instanceof Error ? err.message : "Failed to load pages";
-                setError(errorMessage);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchPages();
-    }, [locale]);
-
-    if (loading) return <div className="min-h-screen flex items-center justify-center"></div>;
-    if (error) return <div className="min-h-screen flex items-center justify-center">{error}</div>;
-    if (pages.length === 0) return <div className="min-h-screen flex items-center justify-center"></div>;
-    const colors: DeviceColors[] = pages.map((page, i) => {
-        const color = Colors[page.order || i + 1];
-        return {
-            background: color?.background ?? "#000000",
-            text: color?.text ?? "#FFFFFF",
-            primary: color?.primary,
-            secondary: color?.secondary,
-        };
-    });
-
-    const componentsToRender = pages.map((page, i) => <LiquidSwipeLayout key={`${page.id}-${locale}`} data={page} color={colors[i]} />);
-
-    return <LiquidSwipe key={locale}  components={componentsToRender} colors={colors.map(c => c.background)} />;
+export default async function Page() {
+    const { home, faq, contact } = await getText();
+    return <HomePage text={home} faq={FAQ_ON_HOME.map((i) => faq.items[i])} form={contact} />;
 }

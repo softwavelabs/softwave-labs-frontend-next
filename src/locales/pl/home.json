@@ -1,38 +1,39 @@
-[
-  {
-    "id": "interactive",
-    "title": "Interaktywne strony internetowe",
-    "subtitle": "Angażujące wizualizacje i interaktywne doświadczenia.",
-    "caption": "Twórz przyciągające uwagę interaktywne grafiki i animacje."
+{
+  "meta": {
+    "title": "Softwave Labs | Strony, sklepy i aplikacje dla firm",
+    "description": "Projektujemy i kodujemy strony internetowe, sklepy online i aplikacje dla firm. Wycena i harmonogram przed startem, wszystko w umowie."
   },
-  {
-    "id": "ecommerce",
-    "title": "E-commerce",
-    "subtitle": "Rozwijaj swoją firmę dzięki potężnemu sklepowi online.",
-    "caption": "Uruchamiaj i optymalizuj sklepy internetowe, które przyciągają klientów, zwiększają sprzedaż i usprawniają działanie."
+  "hero": {
+    "title": "Projektujemy i kodujemy strony, sklepy i aplikacje dla firm.",
+    "lead": "Wycenę i harmonogram znasz przed startem, a warunki zapisujemy w umowie. Strona jest zazwyczaj gotowa w 7–21 dni roboczych.",
+    "primary": "Poproś o bezpłatną wycenę",
+    "secondary": "Zobacz usługi",
+    "swipe": "Zmień kolory strony"
   },
-  {
-    "id": "ai",
-    "title": "AI i Automatyzacja",
-    "subtitle": "Inteligentniejsze narzędzia do analizy danych i automatyzacji procesów.",
-    "caption": "Wdrażaj inteligentne systemy, które pomagają Twojej firmie podejmować decyzje oparte na danych, automatyzować powtarzalne zadania i przewidywać trendy."
+  "services": {
+    "title": "W czym możemy pomóc",
+    "ask": "Zapytaj",
+    "items": [
+      { "title": "Strony internetowe", "text": "Strony firmowe i wizytówki, także z animacjami i interaktywną grafiką. Działają na telefonie i mają podstawy SEO." },
+      { "title": "Sklepy online", "text": "Sklep od projektu po uruchomienie: katalog, koszyk, płatności i panel do zarządzania zamówieniami." },
+      { "title": "Aplikacje webowe", "text": "Panele, systemy rezerwacji i narzędzia wewnętrzne, gdy arkusz kalkulacyjny przestaje wystarczać." },
+      { "title": "AI i automatyzacja", "text": "Automatyzacja powtarzalnych zadań, analiza danych i łączenie narzędzi, których już używasz." },
+      { "title": "Projektowanie UX/UI", "text": "Makiety i gotowe projekty interfejsu, które można przeklikać, zanim powstanie kod." },
+      { "title": "Konsultacje techniczne", "text": "Pomoc w wyborze technologii, architektura systemu, baza danych i przegląd istniejącego kodu." }
+    ]
   },
-  {
-    "id": "design",
-    "title": "UX/UI Design",
-    "subtitle": "Intuicyjne interfejsy, które podnoszą doświadczenie użytkownika.",
-    "caption": "Projektuj przejrzyste, angażujące i przyjazne dla użytkownika interfejsy, które wzmacniają markę i zwiększają satysfakcję klientów."
+  "process": {
+    "title": "Jak wygląda współpraca",
+    "steps": [
+      { "title": "Rozmowa", "text": "Opowiadasz, czego potrzebujesz. Przydadzą się logo, teksty i przykłady stron, które Ci się podobają." },
+      { "title": "Wycena i umowa", "text": "Dostajesz bezpłatną, niezobowiązującą ofertę z zakresem i terminem. Potem umowa i 50% zaliczki." },
+      { "title": "Projekt i budowa", "text": "Projektujemy, kodujemy i testujemy na telefonach, tabletach i komputerach." },
+      { "title": "Odbiór i start", "text": "Zgłaszasz poprawki i akceptujesz całość. Pomagamy z domeną i hostingiem, a po odbiorze płacisz resztę." }
+    ]
   },
-  {
-    "id": "consulting",
-    "title": "Konsulting techniczny",
-    "subtitle": "Eksperckie doradztwo dla skalowalnych i niezawodnych systemów.",
-    "caption": "Konsultacje dotyczące architektury systemów, projektowania baz danych, wyboru stosu technologicznego i optymalizacji kodu."
-  },
-  {
-    "id": "web",
-    "title": "Aplikacje internetowe",
-    "subtitle": "Dostosowane do Twojej wizji rozwiązania webowe.",
-    "caption": "Profesjonalne aplikacje internetowe i w pełni niestandardowe strony internetowe, w tym inteligentne funkcje oparte na uczeniu maszynowym."
+  "faq": { "title": "Częste pytania", "all": "Wszystkie pytania" },
+  "contact": {
+    "title": "Opowiedz o swoim projekcie",
+    "text": "Wystarczy kilka zdań: co chcesz zbudować, dla kogo i na kiedy. Odpiszemy z pytaniami albo od razu z wyceną."
   }
-]
+}
