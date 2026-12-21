@@ -19,8 +19,10 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
                 backgroundColor: background,
                 color: text,
                 minHeight: "100vh",
-                borderColor: text
-            }}
+                borderColor: text,
+                "--bg": background,
+                "--fg": text,
+            } as React.CSSProperties}
         >
             <Layout theme={{ background, text, primary, secondary }}>
                 <Header theme={{ background, text, primary, secondary }} />

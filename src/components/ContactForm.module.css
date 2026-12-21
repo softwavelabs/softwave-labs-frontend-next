@@ -1,0 +1,57 @@
+.form {
+  display: grid;
+  gap: 1.5rem;
+  font-family: "NeueMontreal Regular", sans-serif;
+  font-size: 1rem;
+  text-align: left;
+}
+
+.form label {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.form label > span {
+  display: block;
+}
+
+.form label > span::first-letter {
+  text-transform: uppercase;
+}
+
+.form input,
+.form textarea {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid currentColor;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  resize: vertical;
+}
+
+.form ::placeholder {
+  color: inherit;
+  opacity: 0.65;
+}
+
+.form input:focus-visible,
+.form textarea:focus-visible,
+.form button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.form button {
+  justify-self: start;
+  padding: 0.9rem 1.5rem;
+  border: 1px solid var(--fg);
+  background: var(--fg);
+  color: var(--bg);
+  cursor: pointer;
+}
+
+.form button:hover {
+  background: transparent;
+  color: var(--fg);
+}

@@ -31,7 +31,7 @@ function buildCsp(nonce: string): string {
         connect-src 'self';
         object-src 'none';
         base-uri 'self';
-        form-action 'self';
+        form-action 'self' https://formsubmit.co;
         frame-ancestors 'none';
         upgrade-insecure-requests;
     `.replace(/\s{2,}/g, ' ').trim();

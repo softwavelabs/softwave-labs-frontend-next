@@ -4,6 +4,7 @@ import React from "react";
 import {useLocale} from "@/app/contexts/LocaleContext";
 import {useDictionary} from "@/app/hooks/useDictionary";
 import {useSearchParams} from "next/navigation";
+import ContactForm from "@/components/ContactForm";
 
 interface FormItem {
     label: string;
@@ -63,99 +64,10 @@ const ContactPage: React.FC = () => {
                         </p>
                     </div>
 
-                    <form
-                        action="https://formsubmit.co/softwavelabs@protonmail.com"
-                        method="POST"
-                        className="space-y-8"
-                    >
-                        <input
-                            type="hidden"
-                            name="_next"
-                            value="https://softwave-labs.com/thank-you"
-                        />
-                        <input type="hidden" name="_captcha" value="true" />
-                        <input
-                            type="hidden"
-                            name="_subject"
-                            value="New Message from Website"
-                        />
-
-                        <div>
-                            <label className="block mb-2 text-xs uppercase font-bold" style={{ fontFamily: "NeueMontreal Regular" }}>
-                                <p>{loading ? "" : email.label}</p>
-                            </label>
-                            <input
-                                type="email"
-                                name="email"
-                                placeholder={email.placeholder || ""}
-                                required
-                                className="
-                                    w-full
-                                    border-4
-                                    px-3 py-2
-                                    text-sm
-                                    bg-transparent
-                                    focus:outline-none
-                                    focus:ring-0
-                                "
-                                style={{ fontFamily: "NeueMontreal Regular" }}
-                            />
-                        </div>
-
-                        <div>
-                            <label className="block mb-2 text-xs uppercase font-bold" style={{ fontFamily: "NeueMontreal Regular" }} >
-                                <p>{loading ? "" : subject.label}</p>
-                            </label>
-                            <input
-                                type="text"
-                                name="subject"
-                                placeholder={subject.placeholder || ""}
-                                defaultValue={subjectFromQuery || ""}
-                                required
-                                className="w-full border-4 px-3 py-2 text-sm bg-transparent focus:outline-none focus:ring-0"
-                                style={{ fontFamily: "NeueMontreal Regular" }}
-                            />
-                        </div>
-
-                        <div>
-                            <label className="block mb-2 text-xs uppercase font-bold" style={{ fontFamily: "NeueMontreal Regular" }}>
-                                <p>{loading ? "" : message.label}</p>
-                            </label>
-                            <textarea
-                                name="message"
-                                rows={6}
-                                placeholder={message.placeholder || ""}
-                                required
-                                className="
-                                    w-full
-                                    border-4
-                                    px-3 py-2
-                                    text-sm
-                                    resize-none
-                                    bg-transparent
-                                    focus:outline-none
-                                    focus:ring-0
-                                "
-                                style={{ fontFamily: "NeueMontreal Regular" }}
-                            />
-                        </div>
-
-                        <div className="pt-6">
-                            <button
-                                type="submit"
-                                className="
-                                    w-full sm:w-auto
-                                    border-4
-                                    px-8 py-3
-                                    text-sm
-                                    transition
-                                "
-                                style={{ fontFamily: "NeueMontreal Regular" }}
-                            >
-                                {t("sendButton", "Send Message")}
-                            </button>
-                        </div>
-                    </form>
+                    <ContactForm
+                        text={{ email, subject, message, sendButton: t("sendButton", "Send Message") as string }}
+                        defaultSubject={subjectFromQuery}
+                    />
                 </div>
             </section>
         </div>
