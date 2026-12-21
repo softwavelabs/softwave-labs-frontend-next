@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import HomePage from "@/components/home/HomePage";
+import { getOfferPages } from "@/app/lib/getOfferPages";
 import enHome from "@/locales/en/home.json";
 import plHome from "@/locales/pl/home.json";
 import enFaq from "@/locales/en/faq.json";
@@ -17,8 +18,8 @@ const TEXT = {
 const FAQ_ON_HOME = [2, 0, 5, 8, 10];
 
 async function getText() {
-    const locale = (await cookies()).get("NEXT_LOCALE")?.value;
-    return locale === "pl" ? TEXT.pl : TEXT.en;
+    const locale = (await cookies()).get("NEXT_LOCALE")?.value === "pl" ? "pl" : "en";
+    return { locale, ...TEXT[locale] };
 }
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -27,6 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Page() {
-    const { home, faq, contact } = await getText();
-    return <HomePage text={home} faq={FAQ_ON_HOME.map((i) => faq.items[i])} form={contact} />;
+    const { locale, home, faq, contact } = await getText();
+    const offers = await getOfferPages(locale);
+    return <HomePage text={home} offers={offers} faq={FAQ_ON_HOME.map((i) => faq.items[i])} form={contact} />;
 }

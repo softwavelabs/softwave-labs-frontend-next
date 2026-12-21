@@ -1,37 +1,44 @@
 {
   "meta": {
-    "title": "Softwave Labs | Strony, sklepy i aplikacje dla firm",
-    "description": "Projektujemy i kodujemy strony internetowe, sklepy online i aplikacje dla firm. Wycena i harmonogram przed startem, wszystko w umowie."
+    "title": "Softwave Labs | Aplikacje webowe, sklepy online i AI dla firm",
+    "description": "Budujemy aplikacje webowe, sklepy online i rozwiązania AI dla firm: agentów, asystentów wiedzy i integracje. Wycena i harmonogram przed startem, wszystko w umowie."
   },
   "hero": {
-    "title": "Projektujemy i kodujemy strony, sklepy i aplikacje dla firm.",
-    "lead": "Wycenę i harmonogram znasz przed startem, a warunki zapisujemy w umowie. Strona jest zazwyczaj gotowa w 7–21 dni roboczych.",
+    "title": "Budujemy aplikacje webowe, sklepy online i rozwiązania AI dla firm.",
+    "lead": "Wycenę i harmonogram znasz przed startem, a warunki zapisujemy w umowie.",
     "primary": "Poproś o bezpłatną wycenę",
     "secondary": "Zobacz usługi",
     "swipe": "Zmień kolory strony"
   },
   "services": {
     "title": "W czym możemy pomóc",
-    "ask": "Zapytaj",
-    "items": [
-      { "title": "Strony internetowe", "text": "Strony firmowe i wizytówki, także z animacjami i interaktywną grafiką. Działają na telefonie i mają podstawy SEO." },
-      { "title": "Sklepy online", "text": "Sklep od projektu po uruchomienie: katalog, koszyk, płatności i panel do zarządzania zamówieniami." },
-      { "title": "Aplikacje webowe", "text": "Panele, systemy rezerwacji i narzędzia wewnętrzne, gdy arkusz kalkulacyjny przestaje wystarczać." },
-      { "title": "AI i automatyzacja", "text": "Automatyzacja powtarzalnych zadań, analiza danych i łączenie narzędzi, których już używasz." },
-      { "title": "Projektowanie UX/UI", "text": "Makiety i gotowe projekty interfejsu, które można przeklikać, zanim powstanie kod." },
-      { "title": "Konsultacje techniczne", "text": "Pomoc w wyborze technologii, architektura systemu, baza danych i przegląd istniejącego kodu." }
-    ]
+    "ask": "Zapytaj"
   },
   "process": {
     "title": "Jak wygląda współpraca",
     "steps": [
-      { "title": "Rozmowa", "text": "Opowiadasz, czego potrzebujesz. Przydadzą się logo, teksty i przykłady stron, które Ci się podobają." },
-      { "title": "Wycena i umowa", "text": "Dostajesz bezpłatną, niezobowiązującą ofertę z zakresem i terminem. Potem umowa i 50% zaliczki." },
-      { "title": "Projekt i budowa", "text": "Projektujemy, kodujemy i testujemy na telefonach, tabletach i komputerach." },
-      { "title": "Odbiór i start", "text": "Zgłaszasz poprawki i akceptujesz całość. Pomagamy z domeną i hostingiem, a po odbiorze płacisz resztę." }
+      {
+        "title": "Rozmowa",
+        "text": "Opowiadasz, czego potrzebujesz. Przydadzą się logo, teksty i przykłady stron, które Ci się podobają."
+      },
+      {
+        "title": "Wycena i umowa",
+        "text": "Dostajesz bezpłatną, niezobowiązującą ofertę z zakresem i terminem. Potem umowa i 50% zaliczki."
+      },
+      {
+        "title": "Projekt i budowa",
+        "text": "Projektujemy, kodujemy i testujemy na telefonach, tabletach i komputerach."
+      },
+      {
+        "title": "Odbiór i start",
+        "text": "Zgłaszasz poprawki i akceptujesz całość. Pomagamy z domeną i hostingiem, a po odbiorze płacisz resztę."
+      }
     ]
   },
-  "faq": { "title": "Częste pytania", "all": "Wszystkie pytania" },
+  "faq": {
+    "title": "Częste pytania",
+    "all": "Wszystkie pytania"
+  },
   "contact": {
     "title": "Opowiedz o swoim projekcie",
     "text": "Wystarczy kilka zdań: co chcesz zbudować, dla kogo i na kiedy. Odpiszemy z pytaniami albo od razu z wyceną."

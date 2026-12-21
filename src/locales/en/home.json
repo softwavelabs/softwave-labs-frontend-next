@@ -1,37 +1,44 @@
 {
   "meta": {
-    "title": "Softwave Labs | Websites, online shops and apps for businesses",
-    "description": "We design and build websites, online shops and web apps for businesses. Quote and timeline before we start, all covered by a contract."
+    "title": "Softwave Labs | Web apps, online shops and AI for businesses",
+    "description": "We build web applications, online shops and AI solutions for businesses: agents, knowledge assistants and integrations. Quote and timeline before we start, all covered by a contract."
   },
   "hero": {
-    "title": "We design and build websites, shops and apps for businesses.",
-    "lead": "You know the price and timeline before we start, and the terms are in a contract. A website typically takes 7 to 21 working days.",
+    "title": "We build web apps, online shops and AI solutions for businesses.",
+    "lead": "You know the price and timeline before we start, and the terms are in a contract.",
     "primary": "Get a free quote",
     "secondary": "See services",
     "swipe": "Change the site colours"
   },
   "services": {
     "title": "What we can help with",
-    "ask": "Ask about this",
-    "items": [
-      { "title": "Websites", "text": "Company and landing pages, with animation and interactive graphics where they help. Mobile-ready, with SEO fundamentals included." },
-      { "title": "Online shops", "text": "Your shop from design to launch: catalogue, cart, payments and a panel for managing orders." },
-      { "title": "Web applications", "text": "Dashboards, booking systems and internal tools for when a spreadsheet is no longer enough." },
-      { "title": "AI and automation", "text": "Automating repetitive tasks, analysing data and connecting the tools you already use." },
-      { "title": "UX/UI design", "text": "Wireframes and finished interface designs you can click through before any code is written." },
-      { "title": "Technical consulting", "text": "Help with choosing technology, system architecture, databases and reviewing existing code." }
-    ]
+    "ask": "Ask about this"
   },
   "process": {
     "title": "How we work together",
     "steps": [
-      { "title": "Conversation", "text": "You tell us what you need. A logo, some copy and examples of sites you like are a good start." },
-      { "title": "Quote and contract", "text": "You get a free, no-obligation quote with scope and timeline. Then a contract and a 50% deposit." },
-      { "title": "Design and build", "text": "We design, code and test on phones, tablets and desktops." },
-      { "title": "Review and launch", "text": "You request changes and approve the work. We help with domain and hosting, and you pay the rest on delivery." }
+      {
+        "title": "Conversation",
+        "text": "You tell us what you need. A logo, some copy and examples of sites you like are a good start."
+      },
+      {
+        "title": "Quote and contract",
+        "text": "You get a free, no-obligation quote with scope and timeline. Then a contract and a 50% deposit."
+      },
+      {
+        "title": "Design and build",
+        "text": "We design, code and test on phones, tablets and desktops."
+      },
+      {
+        "title": "Review and launch",
+        "text": "You request changes and approve the work. We help with domain and hosting, and you pay the rest on delivery."
+      }
     ]
   },
-  "faq": { "title": "Common questions", "all": "All questions" },
+  "faq": {
+    "title": "Common questions",
+    "all": "All questions"
+  },
   "contact": {
     "title": "Tell us about your project",
     "text": "A few sentences will do: what you want to build, who it is for and when you need it. We'll reply with questions or a quote."
