@@ -284,10 +284,6 @@
     max-width: none;
   }
 
-  .handle {
-    width: 36px;
-  }
-
   .services li,
   .split {
     grid-template-columns: minmax(0, 1fr);

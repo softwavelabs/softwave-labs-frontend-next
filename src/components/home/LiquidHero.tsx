@@ -17,20 +17,14 @@ const MASS = 3;
 type Wave = { w: number; x: number; y: number };
 const AXES = ["w", "x", "y"] as const;
 
-/** Phones get a smaller wave, so it fits beside the spiral. */
-const scaleOf = (width: number) => (width < 768 ? 0.6 : 1);
+/** The wave reaches this far above its peak, and twice as far below it. */
+const reachOf = (x: number) => 200 + x * 0.5;
 
-/** How far the wave reaches above and below its peak. */
-const reachOf = (x: number, scale: number) => 200 * scale + x * 0.5;
-
-function wavePath({ w, x, y }: Wave, width: number, height: number) {
-    const scale = scaleOf(width);
-    const reach = reachOf(x, scale);
-    const curve = reach - 60 * scale;
-    const end = y + reach;
-    // At rest the thin edge tapers away below the wave instead of running into the next section.
-    const bottom = w <= 10 ? 0 : w;
-    return `path("M0,${height}H0V0h${w}v${y - reach}c0,${curve},${x},${curve},${x},${reach}S${w},${y},${w},${end}C${w},${end + 40},${bottom},${end + 40},${bottom},${end + 80}V${height}z")`;
+/** Same shape as the original LiquidSwipe. */
+function wavePath({ w, x, y }: Wave, height: number) {
+    const reach = reachOf(x);
+    const curve = reach - 60;
+    return `path("M0,${height}H0V0h${w}v${y - reach}c0,${curve},${x},${curve},${x},${reach}S${w},${y},${w},${y + reach * 2}V${height}z")`;
 }
 
 interface LiquidHeroProps {
@@ -65,26 +59,23 @@ export default function LiquidHero({ count, swipeLabel, children }: LiquidHeroPr
     const rest = useCallback((): Wave => {
         const hero = heroRef.current!;
         const { clientWidth: width, clientHeight: height } = hero;
-        const scale = scaleOf(width);
-        const phone = width < 768;
-        const x = phone ? 34 : 48;
+        const x = 48;
         let y = height * 0.58;
-        if (phone) {
-            // Peak level with the middle of the live slide's spiral.
+        if (width < 768) {
+            // On phones the hero is taller than the screen: peak level with the spiral,
+            // and keep the bulge above the next section.
             const spiral = hero.querySelector("canvas")?.getBoundingClientRect();
             if (spiral) y = spiral.top + spiral.height / 2 - hero.getBoundingClientRect().top;
+            y = Math.min(y, height - reachOf(x) * 2 - 8);
         }
-        // Keep the whole wave inside the hero, or its edge shows against the next section.
-        const reach = reachOf(x, scale);
-        y = Math.min(Math.max(y, reach), height - reach - 88);
         if (handleRef.current) handleRef.current.style.top = `${y}px`;
-        return { w: phone ? 4 : 5, x, y };
+        return { w: 5, x, y };
     }, []);
 
     const paint = useCallback(() => {
         const hero = heroRef.current;
         if (!hero || !overlayRef.current) return;
-        overlayRef.current.style.clipPath = wavePath(pos.current, hero.clientWidth, hero.clientHeight);
+        overlayRef.current.style.clipPath = wavePath(pos.current, hero.clientHeight);
     }, []);
 
     const run = useCallback(() => {
