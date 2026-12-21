@@ -67,15 +67,28 @@
 }
 
 .heroBody h1 {
-  font-size: clamp(2.4rem, 5.2vw, 5rem);
+  font-size: clamp(2.6rem, 6vw, 5.75rem);
   line-height: 1.04;
   letter-spacing: -0.02em;
 }
 
 .heroBody p {
   max-width: 34rem;
-  margin-top: 1.75rem;
+  margin-top: 0.75rem;
   font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+}
+
+.heroBody .slideLead {
+  margin-top: 1.75rem;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  line-height: 1.3;
+}
+
+.heroBody .counter {
+  margin: 0 0 1.25rem;
+  font-family: "DotGothic16 Regular", monospace;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
 }
 
 .spiral {

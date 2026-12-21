@@ -2,7 +2,7 @@
 
 import { ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useDrag } from "@use-gesture/react";
-import { devices, getColorsByIndex } from "@/components/theme/Colors";
+import { getColorsByIndex } from "@/components/theme/Colors";
 import { useThemeStore } from "@/store/themeStore";
 import type { DeviceColors } from "@/app/types/colors";
 import styles from "./home.module.css";
@@ -24,20 +24,24 @@ function wavePath({ w, x, y }: Wave, height: number, scale: number) {
 }
 
 interface LiquidHeroProps {
+    /** Number of slides; with one there is nothing to swipe to. */
+    count: number;
     swipeLabel: string;
-    /** Rendered twice: once live, once in the next theme behind the wave. */
-    children: (theme: DeviceColors) => ReactNode;
+    /** Rendered twice: the live slide, and the next one behind the wave. */
+    children: (slide: number, theme: DeviceColors) => ReactNode;
 }
 
-export default function LiquidHero({ swipeLabel, children }: LiquidHeroProps) {
-    const index = useThemeStore((s) => s.activeIndex) % devices.length;
+export default function LiquidHero({ count, swipeLabel, children }: LiquidHeroProps) {
+    const index = useThemeStore((s) => s.activeIndex) % count;
     const setActiveIndex = useThemeStore((s) => s.setActiveIndex);
-    const nextIndex = (index + 1) % devices.length;
+    const nextIndex = (index + 1) % count;
     const next = getColorsByIndex(nextIndex);
+    const swipeable = count > 1;
 
     // Client-only, so the served HTML has a single copy of the headline.
     const [mounted, setMounted] = useState(false);
     useEffect(() => setMounted(true), []);
+    const showWave = mounted && swipeable;
 
     const heroRef = useRef<HTMLElement>(null);
     const overlayRef = useRef<HTMLDivElement>(null);
@@ -118,7 +122,7 @@ export default function LiquidHero({ swipeLabel, children }: LiquidHeroProps) {
             resize.disconnect();
             cancelAnimationFrame(frame.current);
         };
-    }, [index, mounted, paint, rest, run]);
+    }, [index, showWave, paint, rest, run]);
 
     const advance = () => {
         if (advancing.current) return;
@@ -154,13 +158,13 @@ export default function LiquidHero({ swipeLabel, children }: LiquidHeroProps) {
                 run();
             }
         },
-        { axis: "x", filterTaps: true }
+        { axis: "x", filterTaps: true, enabled: swipeable }
     );
 
     return (
         <section ref={heroRef} className={styles.hero} onDragStart={(e) => e.preventDefault()} {...bind()}>
-            <div className={styles.layer}>{children(getColorsByIndex(index))}</div>
-            {mounted && (
+            <div className={styles.layer}>{children(index, getColorsByIndex(index))}</div>
+            {showWave && (
                 <div
                     ref={overlayRef}
                     className={`${styles.layer} ${styles.overlay}`}
@@ -168,22 +172,24 @@ export default function LiquidHero({ swipeLabel, children }: LiquidHeroProps) {
                     aria-hidden="true"
                     inert
                 >
-                    {children(next)}
+                    {children(nextIndex, next)}
                 </div>
             )}
-            <button
-                ref={handleRef}
-                type="button"
-                className={styles.handle}
-                style={{ color: next.text }}
-                onClick={advance}
-                aria-label={swipeLabel}
-                title={swipeLabel}
-            >
-                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-                    <path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" strokeWidth="1.75" />
-                </svg>
-            </button>
+            {swipeable && (
+                <button
+                    ref={handleRef}
+                    type="button"
+                    className={styles.handle}
+                    style={{ color: next.text }}
+                    onClick={advance}
+                    aria-label={swipeLabel}
+                    title={swipeLabel}
+                >
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                        <path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" strokeWidth="1.75" />
+                    </svg>
+                </button>
+            )}
         </section>
     );
 }

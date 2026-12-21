@@ -23,14 +23,19 @@ interface HomePageProps {
 
 export default function HomePage({ text, offers, faq, form }: HomePageProps) {
     const theme = getColorsByIndex(useThemeStore((s) => s.activeIndex));
+    // Each Strapi page is a slide; the fixed tagline only stands in when Strapi is down.
+    const slides: OfferPage[] = offers.length
+        ? offers
+        : [{ id: 0, title: text.hero.title, subtitle: text.hero.lead, description: "" }];
+    const pad = (n: number) => String(n).padStart(2, "0");
 
     return (
         <div
             className={styles.page}
             style={{ "--bg": theme.background, "--fg": theme.text } as React.CSSProperties}
         >
-            <LiquidHero swipeLabel={text.hero.swipe}>
-                {(layer) => (
+            <LiquidHero count={slides.length} swipeLabel={text.hero.swipe}>
+                {(i, layer) => (
                     <div
                         className={styles.heroInner}
                         style={{ "--bg": layer.background, "--fg": layer.text } as React.CSSProperties}
@@ -38,8 +43,14 @@ export default function HomePage({ text, offers, faq, form }: HomePageProps) {
                         <Header theme={layer} />
                         <div className={styles.heroBody}>
                             <div>
-                                <h1>{text.hero.title}</h1>
-                                <p>{text.hero.lead}</p>
+                                {slides.length > 1 && (
+                                    <p className={styles.counter}>
+                                        {pad(i + 1)} / {pad(slides.length)}
+                                    </p>
+                                )}
+                                <h1>{slides[i].title}</h1>
+                                <p className={styles.slideLead}>{slides[i].subtitle}</p>
+                                {slides[i].description && <p>{slides[i].description}</p>}
                                 <div className={styles.actions}>
                                     <a href="#contact" className={styles.primary}>{text.hero.primary}</a>
                                     {offers.length > 0 && (
